@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://oswm0612kufj"]
+
+[ext_resource type="PackedScene" uid="uid://n4wufua6kdni" path="res://scenes/game/room.tscn" id="1_q0j28"]
+[ext_resource type="PackedScene" uid="uid://dlcfkdx6lfq3w" path="res://scenes/player/player.tscn" id="2_20hbm"]
+
+[node name="GameWorld" type="Node" unique_id=690546932]
+
+[node name="Room" parent="." unique_id=670330232 instance=ExtResource("1_q0j28")]
+
+[node name="Player" parent="." unique_id=198048047 instance=ExtResource("2_20hbm")]
+position = Vector2(231, 257)
