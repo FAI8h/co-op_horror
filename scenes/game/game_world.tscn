@@ -1,11 +1,25 @@
 [gd_scene format=3 uid="uid://oswm0612kufj"]
 
+[ext_resource type="Script" uid="uid://toa0awbqrusq" path="res://scripts/game/game_world.gd" id="1_20hbm"]
 [ext_resource type="PackedScene" uid="uid://n4wufua6kdni" path="res://scenes/game/room.tscn" id="1_q0j28"]
 [ext_resource type="PackedScene" uid="uid://dlcfkdx6lfq3w" path="res://scenes/player/player.tscn" id="2_20hbm"]
 
 [node name="GameWorld" type="Node" unique_id=690546932]
+script = ExtResource("1_20hbm")
 
 [node name="Room" parent="." unique_id=670330232 instance=ExtResource("1_q0j28")]
 
 [node name="Player" parent="." unique_id=198048047 instance=ExtResource("2_20hbm")]
-position = Vector2(231, 257)
+position = Vector2(447, 313)
+
+[node name="Sky" type="CanvasModulate" parent="." unique_id=853006955]
+
+[node name="Button" type="Button" parent="." unique_id=1769715852]
+visibility_layer = 2
+offset_right = 47.0
+offset_bottom = 31.0
+toggle_mode = true
+action_mode = 0
+text = "Light"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
