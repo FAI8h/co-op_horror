@@ -46,7 +46,7 @@ func _update_facing(direction: Vector2, delta: float) -> void:
 		)
 
 func _get_speed() -> float:
-	if sprinting:
+	if not crouching and sprinting:
 		return move_speed * sprint_multiplier
 	elif crouching:
 		return move_speed * crouching_multiplier
