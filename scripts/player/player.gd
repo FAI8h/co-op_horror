@@ -5,6 +5,8 @@ extends CharacterBody2D
 @export var move_speed: float = 200.0
 @export var acceleration: float = 1000.0
 @export var deceleration: float = 1400.0
+@export var sprint_multiplier : float = 2.0
+var sprinting : bool = false
 
 @export_group("Flashlight")
 @export var turn_smoothing: float = 12.0
@@ -42,7 +44,7 @@ func _update_facing(direction: Vector2, delta: float) -> void:
 		)
 
 func _handle_movement(direction: Vector2, delta: float) -> void:
-	var target_velocity := direction * move_speed
+	var target_velocity := direction * move_speed *(sprint_multiplier if sprinting else 1.0)
 
 	var rate := acceleration if direction != Vector2.ZERO else deceleration
 
@@ -57,3 +59,9 @@ func _handle_movement(direction: Vector2, delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("flashlight") and not event.is_echo():
 		flashlight.enabled = not flashlight.enabled
+	
+	if event.is_action_pressed("sprint") and not event.is_echo():
+		sprinting = true
+	if event.is_action_released("sprint") and not event.is_echo():
+		sprinting = false
+	
