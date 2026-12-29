@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c6eul01q7wift"]
+
+[ext_resource type="Texture2D" uid="uid://d2xw6rwfjxuqe" path="res://assets/left-right_wall.png" id="1_ax8bx"]
+[ext_resource type="Script" uid="uid://bm3dg7iee0pws" path="res://scripts/game/door.gd" id="1_k0lqv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qsy4q"]
+size = Vector2(32, 32)
+
+[node name="Door" type="Area2D" unique_id=612887213]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_k0lqv")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=31141315]
+texture = ExtResource("1_ax8bx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1258179194]
+shape = SubResource("RectangleShape2D_qsy4q")
