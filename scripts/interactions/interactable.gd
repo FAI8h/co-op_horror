@@ -7,9 +7,12 @@ signal interaction_available
 signal interaction_unavailable
 
 
-func interact(_player: CharacterBody2D) -> void:
-	pass
-
 
 func get_interaction_text() -> String:
 	return interaction_name
+
+func interact(player: CharacterBody2D) -> void:
+	var parent := get_parent()
+
+	if parent.has_method("_interact"):
+		parent._interact(player)

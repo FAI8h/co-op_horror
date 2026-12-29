@@ -23,7 +23,7 @@ radius = 40.0
 
 [node name="Player" type="CharacterBody2D" unique_id=198048047]
 collision_layer = 4
-collision_mask = 2
+collision_mask = 18
 script = ExtResource("1_4bq1r")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1563721572]

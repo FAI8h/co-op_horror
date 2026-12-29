@@ -1,18 +1,23 @@
+extends Node2D
 
-extends Interactable
+@onready var physics_shape: CollisionShape2D = \
+	$StaticBody2D/CollisionShape2D
+
+@onready var interaction_area: Interactable = \
+	$InteractionArea
 
 var is_open := false
 
 
 func _ready() -> void:
-	interaction_name = "Open Door"
+	interaction_area.interaction_name = "Open Door"
 
 
-func interact(_player: CharacterBody2D) -> void:
+func _interact(_player: CharacterBody2D) -> void:
 	is_open = not is_open
 
-	if is_open:
-		interaction_name = "Close Door"
-	else:
-		interaction_name = "Open Door"
+	physics_shape.set_deferred("disabled", is_open)
 
+	interaction_area.interaction_name = (
+		"Opened" if is_open else "Closed"
+	)

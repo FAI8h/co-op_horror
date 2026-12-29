@@ -74,4 +74,6 @@ tile_map_data = PackedByteArray("AAAgAAwAAQAAAAAAAAAhAAwAAQABAAAAAAAgAA0AAQAAAAA
 tile_set = SubResource("TileSet_mfvvs")
 
 [node name="Door" parent="." unique_id=612887213 instance=ExtResource("4_n6e8n")]
-position = Vector2(528, 368)
+modulate = Color(0.6015625, 0.41864052, 0.29027435, 1)
+position = Vector2(528, 400)
+scale = Vector2(1, 3)
