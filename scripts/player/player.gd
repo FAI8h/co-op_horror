@@ -3,37 +3,56 @@ extends CharacterBody2D
 
 @export_group("Movement")
 @export var move_speed: float = 200.0
+@export var acceleration: float = 1000.0
+@export var deceleration: float = 1400.0
 
+@export_group("Flashlight")
+@export var turn_smoothing: float = 12.0
+@export var facing_direction : Vector2 = Vector2.DOWN
 @onready var flashlight: PointLight2D = $Flashlight
 
-var facing_direction := Vector2.DOWN
 
-func _physics_process(_delta: float) -> void:
+
+func _physics_process(delta: float) -> void:
 	var direction := _get_movement_direction()
-	if direction != Vector2.ZERO:
-		facing_direction = direction.normalized()
 
-		flashlight.rotation = (
-			facing_direction.angle() + PI / 2
-		)
-	_handle_movement(direction)
-
+	_update_facing(direction, delta)
+	_handle_movement(direction, delta)
 
 
 func _get_movement_direction() -> Vector2:
-	var input_direction := Input.get_vector(
+	return Input.get_vector(
 		"left",
 		"right",
 		"up",
-        "down"
+		"down"
 	)
 
-	return input_direction
 
+func _update_facing(direction: Vector2, delta: float) -> void:
+	if direction != Vector2.ZERO:
+		facing_direction = direction.normalized()
 
-func _handle_movement(direction: Vector2) -> void:
-	velocity = direction * move_speed
+		var target_rotation := facing_direction.angle() + PI / 2
+
+		flashlight.rotation = lerp_angle(
+			flashlight.rotation,
+			target_rotation,
+			1.0 - exp(-turn_smoothing * delta)
+		)
+
+func _handle_movement(direction: Vector2, delta: float) -> void:
+	var target_velocity := direction * move_speed
+
+	var rate := acceleration if direction != Vector2.ZERO else deceleration
+
+	velocity = velocity.move_toward(
+		target_velocity,
+		rate * delta
+	)
+
 	move_and_slide()
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("flashlight") and not event.is_echo():

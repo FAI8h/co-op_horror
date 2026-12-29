@@ -8,7 +8,7 @@
 size = Vector2(40, 24)
 
 [sub_resource type="Gradient" id="Gradient_8afob"]
-offsets = PackedFloat32Array(0.29192546, 1)
+offsets = PackedFloat32Array(0.33229813, 1)
 colors = PackedColorArray(1, 1, 0.75686276, 1, 0, 0, 0, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_eq0ar"]
@@ -58,6 +58,7 @@ color = Color(1, 1, 0.75686276, 1)
 energy = 1.5
 blend_mode = 2
 shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.83100003)
 texture = ExtResource("2_dovo2")
 offset = Vector2(0, -52)
 texture_scale = 0.2
