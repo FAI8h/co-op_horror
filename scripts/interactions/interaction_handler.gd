@@ -1,8 +1,9 @@
 extends Area2D
 
 @export var interaction_action: String = "interact"
-@onready var prompt : Label = $InteractionPrompt
-
+@onready var prompt: Label = get_tree().get_first_node_in_group(
+	"interaction_prompt"
+)
 var nearby_interactables: Array[Interactable] = []
 var current_interactable: Interactable = null
 
@@ -50,10 +51,9 @@ func _update_current_interactable() -> void:
 	current_interactable = closest
 
 	if current_interactable:
-		prompt.text = "E - " + current_interactable.get_interaction_text()
-		prompt.show()
+		prompt.show_for(current_interactable)
 	else:
-		prompt.hide()
+		prompt.hide_prompt()
 
 func _try_interact() -> void:
 	if current_interactable == null:
