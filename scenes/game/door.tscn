@@ -10,6 +10,9 @@ size = Vector2(32, 32)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s16y6"]
 size = Vector2(32, 32)
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_s16y6"]
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
 [node name="Door" type="Node2D" unique_id=1461606240]
 script = ExtResource("1_k0lqv")
 
@@ -30,3 +33,6 @@ collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=816567994]
 shape = SubResource("RectangleShape2D_s16y6")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=229507388]
+occluder = SubResource("OccluderPolygon2D_s16y6")

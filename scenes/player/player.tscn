@@ -19,7 +19,7 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.11111111, 0.14102565)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qsy4q"]
-radius = 40.0
+radius = 48.0
 
 [node name="Player" type="CharacterBody2D" unique_id=198048047]
 collision_layer = 4
