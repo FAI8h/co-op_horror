@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cn314rf58uq28"]
+
+[ext_resource type="Script" uid="uid://b7xjheh5gfkin" path="res://scripts/game/light_switch.gd" id="1_4yxye"]
+[ext_resource type="Texture2D" uid="uid://d2xw6rwfjxuqe" path="res://assets/sprites/walls/left-right_wall.png" id="2_5sqpi"]
+[ext_resource type="Script" uid="uid://hgbf18idu2l8" path="res://scripts/interactions/interactable.gd" id="3_aubv0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1su2p"]
+size = Vector2(1.7398148, 3.2727356)
+
+[node name="LightSwitch" type="Node2D" unique_id=1300320885]
+scale = Vector2(8.046875, 5.5)
+script = ExtResource("1_4yxye")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=62991004]
+scale = Vector2(0.09029126, 0.096590996)
+texture = ExtResource("2_5sqpi")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1008686643]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_aubv0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=275431676]
+position = Vector2(0.49708557, 0)
+scale = Vector2(0.99999946, 0.9999999)
+shape = SubResource("RectangleShape2D_1su2p")
