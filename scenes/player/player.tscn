@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dlcfkdx6lfq3w"]
 
 [ext_resource type="Script" uid="uid://0pu1203k7akr" path="res://scripts/player/player.gd" id="1_4bq1r"]
-[ext_resource type="Texture2D" uid="uid://g1fj27hvlqlo" path="res://assets/lights/flashlights/512x512 textures  (83).png" id="2_dovo2"]
+[ext_resource type="Texture2D" uid="uid://g1fj27hvlqlo" path="res://assets/sprites/lights/flashlights/512x512 textures  (83).png" id="2_dovo2"]
 [ext_resource type="Script" uid="uid://k5ou1jtep7s0" path="res://scenes/player/camera_2d.gd" id="2_gmlin"]
 [ext_resource type="Script" uid="uid://dikgncwyobwf8" path="res://scripts/interactions/interaction_handler.gd" id="4_lvxji"]
 
@@ -69,7 +69,7 @@ texture_scale = 0.2
 
 [node name="InteractionArea" type="Area2D" parent="." unique_id=794306047]
 collision_layer = 0
-collision_mask = 8
+collision_mask = 40
 script = ExtResource("4_lvxji")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=1001531092]

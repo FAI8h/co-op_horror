@@ -89,6 +89,7 @@ interact={
 2d_physics/layer_3="player"
 2d_physics/layer_4="door-int"
 2d_physics/layer_5="door-coll"
+2d_physics/layer_6="room_light-int"
 
 [physics]
 

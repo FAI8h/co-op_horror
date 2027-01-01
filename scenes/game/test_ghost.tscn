@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b5raei0um8k2v"]
+
+[ext_resource type="Texture2D" uid="uid://sxlvswe4pqst" path="res://assets/sprites/walls/top-bottom_wall.png" id="1_mqq56"]
+
+[node name="TestGhost" type="Node2D" unique_id=465579069]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1270136913]
+texture = ExtResource("1_mqq56")

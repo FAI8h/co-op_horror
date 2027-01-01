@@ -1,10 +1,10 @@
 [gd_scene format=4 uid="uid://n4wufua6kdni"]
 
-[ext_resource type="Texture2D" uid="uid://d24bvcg5566te" path="res://assets/floor_tile.png" id="1_kbh5d"]
-[ext_resource type="Texture2D" uid="uid://sxlvswe4pqst" path="res://assets/top-bottom_wall.png" id="2_n6e8n"]
-[ext_resource type="Texture2D" uid="uid://d2xw6rwfjxuqe" path="res://assets/left-right_wall.png" id="3_1su2p"]
+[ext_resource type="Texture2D" uid="uid://d24bvcg5566te" path="res://assets/sprites/floors/floor_tile.png" id="1_kbh5d"]
+[ext_resource type="Texture2D" uid="uid://sxlvswe4pqst" path="res://assets/sprites/walls/top-bottom_wall.png" id="2_n6e8n"]
+[ext_resource type="Texture2D" uid="uid://d2xw6rwfjxuqe" path="res://assets/sprites/walls/left-right_wall.png" id="3_1su2p"]
 [ext_resource type="PackedScene" uid="uid://c6eul01q7wift" path="res://scenes/game/door.tscn" id="4_n6e8n"]
-[ext_resource type="Script" uid="uid://b7xjheh5gfkin" path="res://scripts/game/room_light.gd" id="5_1su2p"]
+[ext_resource type="PackedScene" uid="uid://cn314rf58uq28" path="res://scenes/game/light_switch.tscn" id="5_1su2p"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mfvvs"]
 texture = ExtResource("1_kbh5d")
@@ -64,10 +64,14 @@ sources/0 = SubResource("TileSetAtlasSource_kbh5d")
 sources/1 = SubResource("TileSetAtlasSource_n6e8n")
 
 [sub_resource type="Gradient" id="Gradient_n6e8n"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+offsets = PackedFloat32Array(0.22672065, 1)
+colors = PackedColorArray(0.81640625, 0.79391277, 0.5880356, 1, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_qsy4q"]
 gradient = SubResource("Gradient_n6e8n")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0, 0)
 
 [node name="Room" type="Node2D" unique_id=670330232]
 
@@ -88,20 +92,13 @@ scale = Vector2(1, 3)
 [node name="RoomLight" type="PointLight2D" parent="." unique_id=421004850]
 position = Vector2(795.5, 393)
 scale = Vector2(8.046875, 5.5)
+enabled = false
 color = Color(0.703125, 0.68412167, 0.57643586, 1)
 energy = 1.2
 shadow_enabled = true
 shadow_color = Color(0, 0, 0, 0.874)
 texture = SubResource("GradientTexture2D_qsy4q")
-script = ExtResource("5_1su2p")
 
-[node name="Light" type="Button" parent="." unique_id=569254713]
-offset_left = 544.0
-offset_top = 314.0
-offset_right = 578.0
-offset_bottom = 345.0
-toggle_mode = true
-action_mode = 0
-text = "ON"
-
-[connection signal="toggled" from="Light" to="RoomLight" method="_on_light_toggled"]
+[node name="LightSwitch" parent="." unique_id=1300320885 node_paths=PackedStringArray("room_light") instance=ExtResource("5_1su2p")]
+position = Vector2(547, 306.00003)
+room_light = NodePath("../RoomLight")
