@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c6eul01q7wift"]
 
-[ext_resource type="Texture2D" uid="uid://d2xw6rwfjxuqe" path="res://assets/left-right_wall.png" id="1_ax8bx"]
+[ext_resource type="Texture2D" uid="uid://d2xw6rwfjxuqe" path="res://assets/sprites/walls/left-right_wall.png" id="1_ax8bx"]
 [ext_resource type="Script" uid="uid://rvfpu4ivo1rf" path="res://scripts/game/door.gd" id="1_k0lqv"]
 [ext_resource type="Script" uid="uid://hgbf18idu2l8" path="res://scripts/interactions/interactable.gd" id="3_qgeil"]
 
