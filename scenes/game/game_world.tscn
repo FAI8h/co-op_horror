@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://n4wufua6kdni" path="res://scenes/game/room.tscn" id="1_q0j28"]
 [ext_resource type="PackedScene" uid="uid://dlcfkdx6lfq3w" path="res://scenes/player/player.tscn" id="2_20hbm"]
 [ext_resource type="Script" uid="uid://c5jjr01a48j1s" path="res://scripts/interactions/interaction_prompt.gd" id="4_5livc"]
+[ext_resource type="PackedScene" uid="uid://btha2hqjxdl3r" path="res://scenes/game/emf_reader.tscn" id="5_1dopo"]
 
 [node name="GameWorld" type="Node" unique_id=690546932]
 script = ExtResource("1_20hbm")
@@ -43,5 +44,9 @@ text = "E - interact"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("4_5livc")
+
+[node name="EMFReader" parent="." unique_id=2126225228 node_paths=PackedStringArray("ghost") instance=ExtResource("5_1dopo")]
+position = Vector2(-212, 103)
+ghost = NodePath("")
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
