@@ -1,3 +1,4 @@
+class_name EMFReader
 extends Equipment
 
 @export var level_2_distance: float = 300.0
@@ -21,7 +22,7 @@ var beep_timer := 0.0
 func _ready() -> void:
 	super()
 	emf_frames.stop()
-	glow.texture = _make_glow()
+	# glow.texture = _make_glow()
 	# beep.stream = _make_beep()
 	_on_toggled()
 
@@ -68,16 +69,16 @@ func _on_toggled() -> void:
 	set_emf_level(1)
 
 
-func _make_glow() -> GradientTexture2D:
-	var gradient := Gradient.new()
-	gradient.set_color(0, Color.WHITE)
-	gradient.set_color(1, Color(1, 1, 1, 0))
-	var texture := GradientTexture2D.new()
-	texture.gradient = gradient
-	texture.fill = GradientTexture2D.FILL_RADIAL
-	texture.fill_from = Vector2(0.5, 0.5)
-	texture.fill_to = Vector2(1, 0.5)
-	return texture
+# func _make_glow() -> GradientTexture2D:
+# 	var gradient := Gradient.new()
+# 	gradient.set_color(0, Color.WHITE)
+# 	gradient.set_color(1, Color(1, 1, 1, 0))
+# 	var texture := GradientTexture2D.new()
+# 	texture.gradient = gradient
+# 	texture.fill = GradientTexture2D.FILL_RADIAL
+# 	texture.fill_from = Vector2(0.5, 0.5)
+# 	texture.fill_to = Vector2(1, 0.5)
+# 	return texture
 
 
 # func _make_beep() -> AudioStreamWAV:

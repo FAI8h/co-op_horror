@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dlcfkdx6lfq3w" path="res://scenes/player/player.tscn" id="2_20hbm"]
 [ext_resource type="Script" uid="uid://c5jjr01a48j1s" path="res://scripts/interactions/interaction_prompt.gd" id="4_5livc"]
 [ext_resource type="PackedScene" uid="uid://btha2hqjxdl3r" path="res://scenes/game/emf_reader.tscn" id="5_1dopo"]
+[ext_resource type="Script" uid="uid://b6pty0tb041rw" path="res://scripts/game/emf_meter.gd" id="5_yeg30"]
 [ext_resource type="PackedScene" uid="uid://b5raei0um8k2v" path="res://scenes/game/test_ghost.tscn" id="6_60nf8"]
 
 [node name="GameWorld" type="Node" unique_id=690546932]
@@ -45,6 +46,13 @@ text = "E - interact"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("4_5livc")
+
+[node name="EMFMeter" type="Control" parent="UI" unique_id=1734379661]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("5_yeg30")
 
 [node name="EMFReader" parent="." unique_id=2126225228 instance=ExtResource("5_1dopo")]
 position = Vector2(268, 313)

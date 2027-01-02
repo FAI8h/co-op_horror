@@ -17,6 +17,9 @@ var crouching : bool = false
 
 var held_item: Equipment = null
 
+func _ready() -> void:
+	add_to_group("local_player")
+
 func _physics_process(delta: float) -> void:
 	var direction := _get_movement_direction()
 
