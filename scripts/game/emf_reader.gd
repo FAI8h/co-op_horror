@@ -22,7 +22,7 @@ func _ready() -> void:
 	super()
 	emf_frames.stop()
 	glow.texture = _make_glow()
-	beep.stream = _make_beep()
+	# beep.stream = _make_beep()
 	_on_toggled()
 
 
@@ -80,17 +80,17 @@ func _make_glow() -> GradientTexture2D:
 	return texture
 
 
-func _make_beep() -> AudioStreamWAV:
-	var rate := 22050
-	var samples := int(rate * 0.06)
-	var data := PackedByteArray()
-	data.resize(samples * 2)
-	for i in samples:
-		var fade := 1.0 - float(i) / samples
-		var value := sin(TAU * 1400.0 * i / rate) * fade * 0.4
-		data.encode_s16(i * 2, int(value * 32767))
-	var stream := AudioStreamWAV.new()
-	stream.format = AudioStreamWAV.FORMAT_16_BITS
-	stream.mix_rate = rate
-	stream.data = data
-	return stream
+# func _make_beep() -> AudioStreamWAV:
+# 	var rate := 22050
+# 	var samples := int(rate * 0.06)
+# 	var data := PackedByteArray()
+# 	data.resize(samples * 2)
+# 	for i in samples:
+# 		var fade := 1.0 - float(i) / samples
+# 		var value := sin(TAU * 1400.0 * i / rate) * fade * 0.4
+# 		data.encode_s16(i * 2, int(value * 32767))
+# 	var stream := AudioStreamWAV.new()
+# 	stream.format = AudioStreamWAV.FORMAT_16_BITS
+# 	stream.mix_rate = rate
+# 	stream.data = data
+# 	return stream

@@ -15,7 +15,7 @@ var crouching : bool = false
 @export var facing_direction : Vector2 = Vector2.DOWN
 @onready var flashlight: PointLight2D = $Flashlight
 
-
+var held_item: Equipment = null
 
 func _physics_process(delta: float) -> void:
 	var direction := _get_movement_direction()
@@ -67,16 +67,32 @@ func _handle_movement(direction: Vector2, delta: float) -> void:
 	move_and_slide()
 
 
+
+func pick_up(item: Equipment) -> void:
+	if item.holder != null:
+		return
+	drop_item()
+	held_item = item
+	item.pick_up(self)
+
+
+func drop_item() -> void:
+	if held_item == null:
+		return
+	held_item.drop()
+	held_item = null
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("flashlight") and not event.is_echo():
 		flashlight.enabled = not flashlight.enabled
 	
 	if event.is_action_pressed("sprint") and not event.is_echo():
 		sprinting = true
+
 	if event.is_action_released("sprint") and not event.is_echo():
 		sprinting = false
 	
-
 	if event.is_action_pressed("crouch-hold") and not event.is_echo():
 		crouching = true
 
@@ -85,3 +101,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("crouch-toggle") and not event.is_echo():
 		crouching = !crouching
+
+	if event.is_action_pressed("drop") and not event.is_echo():
+		drop_item()
+
+	if event.is_action_pressed("use") and held_item != null:
+		held_item.use()

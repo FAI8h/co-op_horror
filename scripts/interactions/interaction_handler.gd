@@ -37,7 +37,7 @@ func _update_current_interactable() -> void:
 	var closest_distance := INF
 
 	for interactable in nearby_interactables:
-		if not is_instance_valid(interactable):
+		if not is_instance_valid(interactable) or not interactable.monitorable:
 			continue
 
 		var distance := global_position.distance_to(
