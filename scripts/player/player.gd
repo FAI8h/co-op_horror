@@ -17,9 +17,25 @@ var crouching : bool = false
 
 var held_item: Equipment = null
 
-func _ready() -> void:
-	add_to_group("local_player")
+func _enter_tree() -> void:
+	# The node is named after the peer that controls it.
+	set_multiplayer_authority(name.to_int())
 
+
+func _ready() -> void:
+	add_to_group("players")
+
+	var mine := is_multiplayer_authority()
+	set_physics_process(mine)
+	set_process_unhandled_input(mine)
+	$Camera2D.enabled = mine
+
+	if mine:
+		add_to_group("local_player")
+		$Camera2D.make_current()
+	else:
+		$InteractionArea.process_mode = Node.PROCESS_MODE_DISABLED
+		$ColorRect.color = Color(0.1, 0.4, 0.8)
 func _physics_process(delta: float) -> void:
 	var direction := _get_movement_direction()
 
@@ -71,19 +87,19 @@ func _handle_movement(direction: Vector2, delta: float) -> void:
 
 
 
-func pick_up(item: Equipment) -> void:
-	if item.holder != null:
-		return
-	drop_item()
-	held_item = item
-	item.pick_up(self)
+# func pick_up(item: Equipment) -> void:
+# 	if item.holder != null:
+# 		return
+# 	drop_item()
+# 	held_item = item
+# 	item.pick_up(self)
 
 
-func drop_item() -> void:
-	if held_item == null:
-		return
-	held_item.drop()
-	held_item = null
+# func drop_item() -> void:
+# 	if held_item == null:
+# 		return
+# 	held_item.drop()
+# 	held_item = null
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -106,7 +122,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		crouching = !crouching
 
 	if event.is_action_pressed("drop") and not event.is_echo():
-		drop_item()
+		if held_item != null:
+			held_item.request_drop()
 
 	if event.is_action_pressed("use") and held_item != null:
-		held_item.use()
+		held_item.request_use()

@@ -5,6 +5,20 @@
 [ext_resource type="Script" uid="uid://k5ou1jtep7s0" path="res://scenes/player/camera_2d.gd" id="2_gmlin"]
 [ext_resource type="Script" uid="uid://dikgncwyobwf8" path="res://scripts/interactions/interaction_handler.gd" id="4_lvxji"]
 
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_lvxji"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:facing_direction")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("Flashlight:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath("Flashlight:enabled")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4bq1r"]
 size = Vector2(40, 24)
 
@@ -25,6 +39,9 @@ radius = 48.0
 collision_layer = 4
 collision_mask = 18
 script = ExtResource("1_4bq1r")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=2030416663]
+replication_config = SubResource("SceneReplicationConfig_lvxji")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1563721572]
 anchors_preset = 8
