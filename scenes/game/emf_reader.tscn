@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://swctthtrvgt8" path="res://assets/sprites/tools/Equipments/EMF-reader1-sheet.png" id="1_d0w04"]
 [ext_resource type="Script" uid="uid://chp430c4inhld" path="res://scripts/game/emf_reader.gd" id="1_d1nut"]
+[ext_resource type="Script" uid="uid://hgbf18idu2l8" path="res://scripts/interactions/interactable.gd" id="3_umnt8"]
+[ext_resource type="AudioStream" uid="uid://bhlhb7dbnnaye" path="res://assets/audio/equipments-audio/beep.mp3" id="4_3xjsm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d1nut"]
 atlas = ExtResource("1_d0w04")
@@ -46,9 +48,37 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_qsy4q"]
+radius = 51.0
+
+[sub_resource type="Gradient" id="Gradient_0k56c"]
+offsets = PackedFloat32Array(0.39676112, 1)
+colors = PackedColorArray(0.8203125, 0.8203125, 0.6253819, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_s16y6"]
+gradient = SubResource("Gradient_0k56c")
+fill = 1
+fill_from = Vector2(0.45299146, 0.5470086)
+fill_to = Vector2(0.13247864, 0.18803419)
+
 [node name="EMFReader" type="Node2D" unique_id=2126225228]
 script = ExtResource("1_d1nut")
+display_name = "EMF READER"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2053637897]
 scale = Vector2(1.03125, 1.125)
 sprite_frames = SubResource("SpriteFrames_s16y6")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=773980483]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("3_umnt8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=716428069]
+shape = SubResource("CircleShape2D_qsy4q")
+
+[node name="Glow" type="PointLight2D" parent="." unique_id=1334851425]
+texture = SubResource("GradientTexture2D_s16y6")
+
+[node name="Beep" type="AudioStreamPlayer2D" parent="." unique_id=397963154]
+stream = ExtResource("4_3xjsm")
